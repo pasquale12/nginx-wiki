@@ -32,6 +32,9 @@ from docutils.nodes import emphasis,reference,Text,raw
 from docutils.parsers.rst.roles import set_classes
 
 from sphinx.util.nodes import split_explicit_title
+from sphinx.util import logging
+
+logger = logging.getLogger(__name__)
 
 
 def icon_role(role, rawtext, text, lineno, inliner, options={}, content=[]):
@@ -77,11 +80,11 @@ def bitbucket_role(role, rawtext, text, lineno, inliner, options={}, content=[])
     return [node], []
 
 def setup(app): # pragma: no cover
-    app.info('Adding the font awesome icon role')
+    logger.info('Adding the font awesome icon role')
     app.add_role('icon', icon_role)
-    app.info('Adding the font awesome github role')
+    logger.info('Adding the font awesome github role')
     app.add_role('github', github_role)
-    app.info('Adding the font awesome bitbucket role')
+    logger.info('Adding the font awesome bitbucket role')
     app.add_role('bitbucket', bitbucket_role)
 
     return

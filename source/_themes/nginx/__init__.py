@@ -35,7 +35,7 @@ def create_sitemap(app, exception):
            not app.sitemap_links):
         return
 
-    filename = app.outdir + "/sitemap.xml"
+    filename = os.path.join(app.outdir, "sitemap.xml")
     print("Generating sitemap.xml in %s" % filename)
 
     root = ET.Element("urlset")

@@ -2,3 +2,5 @@
 build
 *.swp
 *.mo
+.venv/
+__pycache__/

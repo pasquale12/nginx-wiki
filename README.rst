@@ -1,50 +1,30 @@
 NGINX wiki
 ==========
 
-.. image:: https://travis-ci.org/nginxinc/nginx-wiki.svg
-    :target: https://travis-ci.org/nginxinc/nginx-wiki
+.. image:: https://github.com/pasquale12/nginx-wiki/actions/workflows/docs.yml/badge.svg
+    :target: https://github.com/pasquale12/nginx-wiki/actions/workflows/docs.yml
 
 This is the source repository for the new NGINX wiki. It is written in reStructuredText format as intended to be compiled into HTML using `Sphinx Documentation Generator <http://sphinx-doc.org/>`_.
 
 Compiling
 ---------
 
-To compile a local copy of the documentation you will need Sphinx installed. Most Linux distributions have this in their repositories and can be installed with commands such as:
+Use Python 3.12 and GNU Make to build the documentation. On Windows, run
+these commands in WSL. From the repository root, create a virtual environment
+and install the Python dependencies (including the Markdown parser and the
+theme's jQuery support):
 
 .. code-block:: bash
 
-   $ sudo apt-get install python-sphinx
-
-or
-
-.. code-block:: bash
-
-   $ sudo yum install python-sphinx
-
-Alternatively it can be installed with Python's pip package manager:
-
-.. code-block:: bash
-
-   $ sudo pip install Sphinx
-
-For convenience, this repository also provides a ``requirements.txt`` file
-with the required Python packages, so you can install everything in one step:
-
-.. code-block:: bash
-
-   $ pip install -r requirements.txt
-
-There are a couple of extra dependencies you will also need to build the Markdown parts of the documentation:
-
-.. code-block:: bash
-
-   $ sudo pip install recommonmark commonmark
-
-You can then build the docs with:
-
-.. code-block:: bash
-
+   $ python3.12 -m venv .venv
+   $ . .venv/bin/activate
+   $ python -m pip install -r requirements.txt
+   $ python -m pip check
    $ make dirhtml
+
+The direct dependency versions in ``requirements.txt`` are pinned to the tested
+build environment. GitHub Actions runs the same install and build on pull
+requests and pushes. The build treats Sphinx warnings as errors.
 
 The HTML output is stored in the ``build/dirhtml`` directory. You can view this any way you desire, a very easy way to do it is to use NGINX. The build system can execute NGINX using:
 
