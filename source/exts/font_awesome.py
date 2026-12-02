@@ -26,6 +26,7 @@
 # either expressed or implied, of the Nginx Inc.
 
 import re
+from pathlib import Path
 
 from docutils import utils
 from docutils.nodes import emphasis,reference,Text,raw
@@ -40,7 +41,15 @@ logger = logging.getLogger(__name__)
 def icon_role(role, rawtext, text, lineno, inliner, options={}, content=[]):
 
     out = '<span class="icon-holder">'
-    with open("source/exts/icons/" + text + ".svg", "r") as svg:
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', text):
+        message = inliner.reporter.error('Invalid icon name', line=lineno)
+        return [inliner.problematic(rawtext, rawtext, message)], [message]
+    icon_dir = (Path(__file__).resolve().parent / 'icons').resolve()
+    icon_path = (icon_dir / (text + '.svg')).resolve()
+    if icon_path.parent != icon_dir or not icon_path.is_file():
+        message = inliner.reporter.error('Unknown icon', line=lineno)
+        return [inliner.problematic(rawtext, rawtext, message)], [message]
+    with icon_path.open(encoding='utf-8') as svg:
         out = out + svg.read() + "</span>"
         node = raw('', text=out, format='html')
     return [node], []
@@ -74,7 +83,7 @@ def bitbucket_role(role, rawtext, text, lineno, inliner, options={}, content=[])
     if not has_explicit_title:
         node = reference(rawtext, text, refuri="https://bitbucket.org/"+text, **options)
     else:
-        node = reference(title, tilte, refuri="https://bitbucket.org/"+part, **options)
+        node = reference(title, title, refuri="https://bitbucket.org/"+part, **options)
     node.insert(0, raw('', text=out, format='html'))
 
     return [node], []

@@ -185,14 +185,14 @@
 
 			<div class="site-branding-wrapper">
 				<div class="site-branding">
-					<div class="site-title" itemprop="name"><a href="https://www.nginx.com/" rel="home"><img src="https://www.nginx.com/wp-content/themes/nginx-theme/assets/img//logo.png" alt="Web Server Load Balancing with NGINX Plus"></a></div>
+					<div class="site-title" itemprop="name"><a href="https://www.nginx.com/" rel="home"><img src="{{ pathto('_static/main_logo.png', 1) }}" alt="Web Server Load Balancing with NGINX Plus"></a></div>
 				</div><!-- /.site-branding -->
 			</div><!-- /.site-branding-wrapper -->
 
 			<div class="header-menus">
 
 				<div class="primary-menu-location-wrapper">
-                    <a class="sticky-menu-logo" href="https://www.nginx.com/" rel="home"><img src="https://www.nginx.com/wp-content/themes/nginx-theme/assets/img//logo.png" alt="Web Server Load Balancing with NGINX Plus" height="40"></a>
+                    <a class="sticky-menu-logo" href="https://www.nginx.com/" rel="home"><img src="{{ pathto('_static/main_logo.png', 1) }}" alt="Web Server Load Balancing with NGINX Plus" height="40"></a>
 					<nav id="site-navigation" class="primary-menu-location" role="navigation">
 						<div class="menu-primary-container"><ul id="menu-primary" class="menu"><li id="menu-item-3570" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-3570"><a href="https://www.nginx.com/products/"><span class="inner">Products</span><span class="icon icon-arrow-down"></span></a>
 <ul class="sub-menu">
@@ -229,7 +229,7 @@
 <ul class="sub-menu">
 	<li id="menu-item-3628" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3628"><a href="https://www.nginx.com/support/"><span class="inner">Support</span></a></li>
 	<li id="menu-item-3631" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3631"><a href="https://www.nginx.com/services/"><span class="inner">Professional Services</span></a></li>
-	<li id="menu-item-3626" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3626"><a target="_blank" href="http://university.nginx.com/"><span class="inner">Training</span></a></li>
+	<li id="menu-item-3626" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3626"><a target="_blank" rel="noopener noreferrer" href="http://university.nginx.com/"><span class="inner">Training</span></a></li>
 </ul>
 </li>
 <li id="menu-item-3633" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-3633"><a href="https://www.nginx.com/company/"><span class="inner">Company</span><span class="icon icon-arrow-down"></span></a>
@@ -452,8 +452,7 @@
                         <li><a href="http://twitter.com/nginx" class="icon-twitter">twitter</a></li>
                         <li><a href="http://www.linkedin.com/company/nginx" class="icon-linkedin">linkedin</a></li>
                         <li style="margin-right:-3px;margin-left:2px;"><a
-                                href="http://www.youtube.com/user/NginxInc"><img style="width:26px;height:auto;"
-                                                                                 src="https://www.nginx.com/wp-content/themes/nginx-theme/assets/img/yt-nginx@2x.png"></a>
+                                href="http://www.youtube.com/user/NginxInc">YouTube</a>
                         </li>
                         <li><a href="https://www.nginx.com/feed/" class="icon-rss">rss</a></li>
                     </ul>
@@ -483,15 +482,7 @@ var testWindow = function() { if (!!window.location.hash) setTimeout(function(){
 window.addEventListener("load", testWindow);
 window.addEventListener("hashchange", shiftWindow);
 </script>
-<!-- Google Tag Manager -->
-<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-WBXGM3"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WBXGM3');</script>
-<!-- End Google Tag Manager -->
+<!-- No third-party analytics on this documentation mirror. -->
 {%- endblock %}
   </body>
 </html>

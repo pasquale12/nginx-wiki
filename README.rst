@@ -11,7 +11,7 @@ Compiling
 
 Use Python 3.12 and GNU Make to build the documentation. On Windows, run
 these commands in WSL. From the repository root, create a virtual environment
-and install the Python dependencies (including the Markdown parser and the
+and install the Python dependencies (including the MyST Markdown parser and the
 theme's jQuery support):
 
 .. code-block:: bash
@@ -38,9 +38,18 @@ Or if you have NGINX in a non-standard path (for example ``/opt/nginx/``) you ca
 
    $ NGINX_PATH=/opt/nginx/sbin make serve
 
-NGINX will be started on port 8080 so you can view the wiki by browsing to http://localhost:8080/
+NGINX will be started on loopback (127.0.0.1) port 8080 so you can view the wiki by browsing to http://localhost:8080/
 
 When you are done, **CTRL-C** will exit NGINX.
+
+Security
+--------
+
+Use trusted source files only: Sphinx extensions and configuration execute Python
+code during the build. Do not build unreviewed content or run the preview as
+root. The preview is not a production server. The security workflow audits
+Python dependencies and checks Python code; it is not a complete security audit.
+See ``SECURITY.md`` for limitations.
 
 Contributing
 ------------
