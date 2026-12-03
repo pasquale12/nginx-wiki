@@ -26,18 +26,30 @@
 # either expressed or implied, of the Nginx Inc.
 
 import re
+from pathlib import Path
 
 from docutils import utils
 from docutils.nodes import emphasis,reference,Text,raw
 from docutils.parsers.rst.roles import set_classes
 
 from sphinx.util.nodes import split_explicit_title
+from sphinx.util import logging
+
+logger = logging.getLogger(__name__)
 
 
 def icon_role(role, rawtext, text, lineno, inliner, options={}, content=[]):
 
     out = '<span class="icon-holder">'
-    with open("source/exts/icons/" + text + ".svg", "r") as svg:
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', text):
+        message = inliner.reporter.error('Invalid icon name', line=lineno)
+        return [inliner.problematic(rawtext, rawtext, message)], [message]
+    icon_dir = (Path(__file__).resolve().parent / 'icons').resolve()
+    icon_path = (icon_dir / (text + '.svg')).resolve()
+    if icon_path.parent != icon_dir or not icon_path.is_file():
+        message = inliner.reporter.error('Unknown icon', line=lineno)
+        return [inliner.problematic(rawtext, rawtext, message)], [message]
+    with icon_path.open(encoding='utf-8') as svg:
         out = out + svg.read() + "</span>"
         node = raw('', text=out, format='html')
     return [node], []
@@ -71,17 +83,17 @@ def bitbucket_role(role, rawtext, text, lineno, inliner, options={}, content=[])
     if not has_explicit_title:
         node = reference(rawtext, text, refuri="https://bitbucket.org/"+text, **options)
     else:
-        node = reference(title, tilte, refuri="https://bitbucket.org/"+part, **options)
+        node = reference(title, title, refuri="https://bitbucket.org/"+part, **options)
     node.insert(0, raw('', text=out, format='html'))
 
     return [node], []
 
 def setup(app): # pragma: no cover
-    app.info('Adding the font awesome icon role')
+    logger.info('Adding the font awesome icon role')
     app.add_role('icon', icon_role)
-    app.info('Adding the font awesome github role')
+    logger.info('Adding the font awesome github role')
     app.add_role('github', github_role)
-    app.info('Adding the font awesome bitbucket role')
+    logger.info('Adding the font awesome bitbucket role')
     app.add_role('bitbucket', bitbucket_role)
 
     return

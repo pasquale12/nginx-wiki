@@ -30,15 +30,15 @@
       <ul>
         {%- for rellink in rellinks %}
         <li class="right" {% if loop.first %}style="margin-right: 10px"{% endif %}>
-          <a href="{{ pathto(rellink[0]) }}" title="{{ rellink[1]|striptags|e }}"
-             {{ accesskey(rellink[2]) }}>{{ rellink[3] }}</a>
+          <a href="./{{ pathto(rellink[0])|e }}" title="{{ rellink[1]|striptags|e }}"
+             {% if rellink[2] %}accesskey="{{ rellink[2]|e }}"{% endif %}>{{ rellink[3] }}</a>
           {%- if not loop.first %}{{ reldelim2 }}{% endif %}</li>
         {%- endfor %}
         {%- block rootrellink %}
-        <li class="nav-item nav-item-0"><a href="{{ pathto(master_doc) }}">{{ shorttitle|e }}</a>{{ reldelim1 }}</li>
+        <li class="nav-item nav-item-0"><a href="./{{ pathto(master_doc)|e }}">{{ shorttitle|e }}</a>{{ reldelim1 }}</li>
         {%- endblock %}
         {%- for parent in parents %}
-          <li class="nav-item nav-item-{{ loop.index }}"><a href="{{ parent.link|e }}" {% if loop.last %}{{ accesskey("U") }}{% endif %}>{{ parent.title }}</a>{{ reldelim1 }}</li>
+          <li class="nav-item nav-item-{{ loop.index }}"><a href="./{{ parent.link|e }}" {% if loop.last %}accesskey="U"{% endif %}>{{ parent.title }}</a>{{ reldelim1 }}</li>
         {%- endfor %}
         {%- block relbaritems %} {% endblock %}
       </ul>
@@ -51,7 +51,7 @@
         <div class="sphinxsidebarwrapper">
           {%- block sidebarlogo %}
           {%- if logo %}
-            <p class="logo"><a href="{{ pathto(master_doc) }}">
+            <p class="logo"><a href="./{{ pathto(master_doc)|e }}">
               <img class="logo" src="{{ pathto('_static/' + logo, 1) }}" alt="Logo"/>
             </a></p>
           {%- endif %}
@@ -81,12 +81,12 @@
           {%- endif %}
           <h3>Edit this page</h3>
            <ul>
-  {%- if show_on_github_url %}
-    <li><a href="{{ show_on_github_url }}"
+  {%- if show_on_github_path %}
+    <li><a href="https://github.com/{{ show_on_github_path|e }}"
         rel="nofollow"><span class="icon-holder">{%- include "../../exts/icons/eye.svg" %}</span>&nbsp;{{ _('Show on GitHub') }}</a></li>
   {%- endif %}
-  {%- if edit_on_github_url %}
-    <li><a href="{{ edit_on_github_url }}"
+  {%- if edit_on_github_path %}
+    <li><a href="https://github.com/{{ edit_on_github_path|e }}"
         rel="nofollow"><span class="icon-holder">{%- include "../../exts/icons/pencil.svg" %}</span>&nbsp;{{ _('Edit on GitHub') }}</a></li>
   {%- endif %}
             </ul>
@@ -96,30 +96,18 @@
 {%- endmacro %}
 
 {%- macro script() %}
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '{{ url_root }}',
-        VERSION:     '{{ release|e }}',
-        COLLAPSE_INDEX: false,
-        FILE_SUFFIX: '{{ '' if no_search_suffix else file_suffix }}',
-        HAS_SOURCE:  {{ has_source|lower }}
-      };
-    </script>
     {%- for scriptfile in script_files %}
-    <script type="text/javascript" src="{{ pathto(scriptfile, 1) }}"></script>
+    {{ js_tag(scriptfile) }}
     {%- endfor %}
-
 {%- endmacro %}
 
 {%- macro css() %}
-    <link rel="stylesheet" href="{{ pathto('_static/' + style, 1) }}" type="text/css" />
-    <link rel="stylesheet" href="{{ pathto('_static/pygments.css', 1) }}" type="text/css" />
     {%- for cssfile in css_files %}
-    <link rel="stylesheet" href="{{ pathto(cssfile, 1) }}" type="text/css" />
+    {{ css_tag(cssfile) }}
     {%- endfor %}
 {%- endmacro %}
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" data-content_root="{{ content_root }}">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset={{ encoding }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -153,7 +141,7 @@
     {%- if hasdoc('copyright') %}
     <link rel="copyright" title="{{ _('Copyright') }}" href="{{ pathto('copyright') }}" />
     {%- endif %}
-    <link rel="top" title="{{ docstitle|e }}" href="{{ pathto(master_doc) }}" />
+    <link rel="top" title="{{ docstitle|e }}" href="./{{ pathto(master_doc)|e }}" />
     {%- if parents %}
     <link rel="up" title="{{ parents[-1].title|striptags|e }}" href="{{ parents[-1].link|e }}" />
     {%- endif %}
@@ -197,14 +185,14 @@
 
 			<div class="site-branding-wrapper">
 				<div class="site-branding">
-					<div class="site-title" itemprop="name"><a href="https://www.nginx.com/" rel="home"><img src="https://www.nginx.com/wp-content/themes/nginx-theme/assets/img//logo.png" alt="Web Server Load Balancing with NGINX Plus"></a></div>
+					<div class="site-title" itemprop="name"><a href="https://www.nginx.com/" rel="home"><img src="{{ pathto('_static/main_logo.png', 1) }}" alt="Web Server Load Balancing with NGINX Plus"></a></div>
 				</div><!-- /.site-branding -->
 			</div><!-- /.site-branding-wrapper -->
 
 			<div class="header-menus">
 
 				<div class="primary-menu-location-wrapper">
-                    <a class="sticky-menu-logo" href="https://www.nginx.com/" rel="home"><img src="https://www.nginx.com/wp-content/themes/nginx-theme/assets/img//logo.png" alt="Web Server Load Balancing with NGINX Plus" height="40"></a>
+                    <a class="sticky-menu-logo" href="https://www.nginx.com/" rel="home"><img src="{{ pathto('_static/main_logo.png', 1) }}" alt="Web Server Load Balancing with NGINX Plus" height="40"></a>
 					<nav id="site-navigation" class="primary-menu-location" role="navigation">
 						<div class="menu-primary-container"><ul id="menu-primary" class="menu"><li id="menu-item-3570" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-3570"><a href="https://www.nginx.com/products/"><span class="inner">Products</span><span class="icon icon-arrow-down"></span></a>
 <ul class="sub-menu">
@@ -241,7 +229,7 @@
 <ul class="sub-menu">
 	<li id="menu-item-3628" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3628"><a href="https://www.nginx.com/support/"><span class="inner">Support</span></a></li>
 	<li id="menu-item-3631" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3631"><a href="https://www.nginx.com/services/"><span class="inner">Professional Services</span></a></li>
-	<li id="menu-item-3626" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3626"><a target="_blank" href="http://university.nginx.com/"><span class="inner">Training</span></a></li>
+	<li id="menu-item-3626" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3626"><a target="_blank" rel="noopener noreferrer" href="http://university.nginx.com/"><span class="inner">Training</span></a></li>
 </ul>
 </li>
 <li id="menu-item-3633" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-3633"><a href="https://www.nginx.com/company/"><span class="inner">Company</span><span class="icon icon-arrow-down"></span></a>
@@ -464,8 +452,7 @@
                         <li><a href="http://twitter.com/nginx" class="icon-twitter">twitter</a></li>
                         <li><a href="http://www.linkedin.com/company/nginx" class="icon-linkedin">linkedin</a></li>
                         <li style="margin-right:-3px;margin-left:2px;"><a
-                                href="http://www.youtube.com/user/NginxInc"><img style="width:26px;height:auto;"
-                                                                                 src="https://www.nginx.com/wp-content/themes/nginx-theme/assets/img/yt-nginx@2x.png"></a>
+                                href="http://www.youtube.com/user/NginxInc">YouTube</a>
                         </li>
                         <li><a href="https://www.nginx.com/feed/" class="icon-rss">rss</a></li>
                     </ul>
@@ -495,15 +482,7 @@ var testWindow = function() { if (!!window.location.hash) setTimeout(function(){
 window.addEventListener("load", testWindow);
 window.addEventListener("hashchange", shiftWindow);
 </script>
-<!-- Google Tag Manager -->
-<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-WBXGM3"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WBXGM3');</script>
-<!-- End Google Tag Manager -->
+<!-- No third-party analytics on this documentation mirror. -->
 {%- endblock %}
   </body>
 </html>

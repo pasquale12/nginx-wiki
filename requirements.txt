@@ -1,0 +1,4 @@
+# Documentation build uses Python 3.12.
+Sphinx==9.1.0
+myst-parser==5.1.0
+sphinxcontrib-jquery==4.1
