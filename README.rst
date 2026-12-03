@@ -18,6 +18,7 @@ theme's jQuery support):
 
    $ python3.12 -m venv .venv
    $ . .venv/bin/activate
+   $ python -m pip install --upgrade pip==26.2.0
    $ python -m pip install -r requirements.txt
    $ python -m pip check
    $ make dirhtml
