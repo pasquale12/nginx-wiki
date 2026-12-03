@@ -14,8 +14,11 @@ untrusted Markdown or reStructuredText as a safe input format.
   documentation environment and Bandit on Python sources (medium or higher
   severity and confidence); failures are not suppressed.
 - Gitleaks scans available Git history and current files with redacted logs.
+  CI verifies the SHA-256 of the official Linux x64 release before execution.
 - Semgrep runs registry security-audit rules in local CLI mode with metrics
-  disabled. Its rules can change; findings fail the job.
+  disabled. Its rules can change; findings fail the job. Template anchor URLs
+  use explicit relative or HTTPS prefixes; dynamic attributes are quoted.
+  Sitemap XML is written with escaped text, not parsed.
 - CodeQL scans Python and JavaScript/TypeScript and uploads findings to GitHub
   code scanning. A successful analysis run does not mean there are no alerts.
   The CodeQL job alone receives security-events write permission.

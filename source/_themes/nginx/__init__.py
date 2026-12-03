@@ -4,7 +4,7 @@ https://github.com/guzzle/guzzle_sphinx_theme/blob/master/guzzle_sphinx_theme/__
 """
 
 import os
-import xml.etree.ElementTree as ET
+from html import escape
 
 
 def get_path():
@@ -38,14 +38,13 @@ def create_sitemap(app, exception):
     filename = os.path.join(app.outdir, "sitemap.xml")
     print("Generating sitemap.xml in %s" % filename)
 
-    root = ET.Element("urlset")
-    root.set("xmlns", "http://www.sitemaps.org/schemas/sitemap/0.9")
-
-    for link in app.sitemap_links:
-        url = ET.SubElement(root, "url")
-        ET.SubElement(url, "loc").text = link
-
-    ET.ElementTree(root).write(filename)
+    # Generate XML only; no XML parsing or external entity resolution.
+    with open(filename, "w", encoding="utf-8") as sitemap:
+        sitemap.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+        sitemap.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for link in app.sitemap_links:
+            sitemap.write("  <url><loc>" + escape(link, quote=False) + "</loc></url>\n")
+        sitemap.write("</urlset>\n")
 
 
 def html_theme_path():

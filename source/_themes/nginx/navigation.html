@@ -4,7 +4,13 @@
 <hr />
 <ul>
     {% for text, uri in theme_extra_nav_links.items() %}
-    <li class="toctree-l1"><a href="{{ uri }}">{{ text }}</a></li>
+        {% if uri.startswith('https://') %}
+    <li class="toctree-l1"><a href="https://{{ uri[8:]|e }}">{{ text|e }}</a></li>
+    {% elif not uri.startswith('/') %}
+    <li class="toctree-l1"><a href="./{{ uri|e }}">{{ text|e }}</a></li>
+    {% elif uri.startswith('/') and not uri.startswith('//') %}
+    <li class="toctree-l1"><a href="/{{ uri[1:]|e }}">{{ text|e }}</a></li>
+    {% endif %}
     {% endfor %}
 </ul>
 {% endif %}
