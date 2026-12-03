@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.txt
+!source/
+!source/**
+!docker/
+!docker/nginx.conf
+**/.git
+**/.env
+**/.env.*
+**/__pycache__
+**/*.pyc

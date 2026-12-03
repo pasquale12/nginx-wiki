@@ -43,13 +43,28 @@ NGINX will be started on loopback (127.0.0.1) port 8080 so you can view the wiki
 
 When you are done, **CTRL-C** will exit NGINX.
 
+Docker preview
+--------------
+
+With Docker Engine or Docker Desktop and Compose v2 installed, run from the
+repository root:
+
+.. code-block:: bash
+
+   $ docker compose up --build -d
+
+Open http://localhost:8080/. The container runs as a non-root user with a
+read-only root filesystem, no Linux capabilities, and a loopback-only host
+port. Stop it with ``docker compose down``. Build only reviewed sources;
+this is a local preview, not production hosting.
+
 Security
 --------
 
 Use trusted source files only: Sphinx extensions and configuration execute Python
 code during the build. Do not build unreviewed content or run the preview as
-root. The preview is not a production server. The security workflow audits
-Python dependencies and checks Python code; it is not a complete security audit.
+root. The preview is not a production server. The security workflows audit Python dependencies and scan code and available
+Git history; they are not a complete security audit.
 See ``SECURITY.md`` for limitations.
 
 Contributing
